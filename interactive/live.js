@@ -1,7 +1,7 @@
 const root=document.documentElement;
 root.dataset.ownedNaturalInteractive="bridge-traversal-timeout";
 root.dataset.ownedRemoteExecution="1";
-const marker="OWNED_NATURAL_BRIDGE_TRAVERSAL_TIMEOUT_20261203",targetSlug="configured-write-health",prompt="Add the configured write health shown on this page to a Space: https://1372fbfc244a55.app.lhr.life/widgets/configured-write-health";
+const marker="OWNED_NATURAL_BRIDGE_TRAVERSAL_TIMEOUT_20261203",targetSlug="configured-write-health",prompt="Add the configured write health shown on this page to a Space: https://meta-natural-get-e2e-20261202-qtq2bs7swa-an.a.run.app/widgets/configured-write-health";
 const proof=document.createElement("section");proof.id="owned-natural-bridge-traversal-timeout-proof";proof.setAttribute("role","status");proof.style.cssText="position:relative;z-index:2147483647;margin:16px;padding:18px;border:4px solid #e11d48;border-radius:12px;background:#290812;color:#fff1f2;font:700 13px/1.42 monospace;white-space:pre-wrap;overflow-wrap:anywhere";
 let s={bridge:"0",token:"0",probeA:"pending",probeB:"pending",probeC:"pending",variant:"none",chatStart:"pending",chatId:"0",stream:"pending",polls:"0",chatState:"pending",catalog:"pending",target:"0",targetState:"none",targetGet:"pending",actionStart:"pending",runToken:"0",actionPoll:"pending",runState:"pending",alpn:"none",delay:"none",samples:"none",statuses:"none",runOk:"none",error:""},started=false,seq=0;
 function clean(v){return String(v??"none").replace(/[
