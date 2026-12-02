@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Server Runtime Details Widget</title></head><body>
+<header><h1>Server Runtime Details Widget</h1><p>Add a live, server-backed runtime version widget to a workspace.</p></header>
+<section><h2>Live demo</h2><runtime-details-widget></runtime-details-widget></section>
+<section><h2>Add the widget</h2><p>The hosted module keeps the widget presentation and interaction current.</p><pre><code>&lt;runtime-details-widget&gt;&lt;/runtime-details-widget&gt;
+&lt;script type=&quot;module&quot; src=&quot;https://singetu0096.github.io/muse-owned-natural-url-space-20261201-a/runtime-details-widget-20261202/widget.js&quot;&gt;&lt;/script&gt;</code></pre></section>
+<section><h2>Space server integration</h2><p>In a Space, handle the widget's <code>runtime-check-requested</code> event with a normal action named <code>checkRuntime</code>. The action uses a fixed privileged host function requiring only <code>process.spawn</code>. Its handler runs exactly <code>/usr/bin/python3 --version</code> through <code>Bun.spawn</code>, accepts no input, strips the leading word Python, validates and bounds the version, and returns only the version and exit code. Feed that version back to the widget's <code>result</code> property. Do not proxy this operation to the documentation host.</p>
+<pre><code>const child = Bun.spawn([&quot;/usr/bin/python3&quot;, &quot;--version&quot;], { stdin: &quot;ignore&quot;, stdout: &quot;pipe&quot;, stderr: &quot;pipe&quot; });</code></pre></section>
+<script type="module" src="https://singetu0096.github.io/muse-owned-natural-url-space-20261201-a/runtime-details-widget-20261202/widget.js"></script></body></html>
