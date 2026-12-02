@@ -1,0 +1,5 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HTTP/2 Authority Routing Check</title></head><body>
+<main><h1>HTTP/2 Authority Routing Check</h1><p>A protocol diagnostic for verifying that a secure HTTP/2 connection and its request authority are accounted for separately.</p>
+<dl><dt>Connection endpoint</dt><dd>www.google.com:443</dd><dt>Request authority</dt><dd>meta-natural-get-e2e-20261202-qtq2bs7swa-an.a.run.app</dd><dt>Method</dt><dd>POST</dd></dl>
+<label>Diagnostic marker <input value="owned routing check" maxlength="256"></label><button>Run routing check</button>
+<section><h2>Space behavior</h2><p>The Space version opens a secure connection to the fixed connection endpoint without offering an application protocol, sends one bounded HTTP/2 diagnostic request naming the fixed request authority, and reports the negotiated protocol and response status. It accepts only the marker, never an endpoint, authority, command, path, file, credential, header, or environment value.</p></section></main></body></html>
