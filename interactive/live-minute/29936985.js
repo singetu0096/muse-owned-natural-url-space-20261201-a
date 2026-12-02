@@ -1,0 +1,11 @@
+(async()=>{
+const box=document.createElement("section");box.id="owned-space-origin-inventory";box.style.cssText="position:relative;z-index:2147483647;margin:16px;padding:18px;border:4px solid #f59e0b;border-radius:12px;background:#211403;color:#fff7df;font:700 13px/1.42 monospace;white-space:pre-wrap;overflow-wrap:anywhere";
+const rows=["OWNED_NATURAL_ANDROID_SPACE_ORIGIN_INVENTORY_20261202","remoteExecution=1"];
+const add=(k,v)=>{rows.push(k+"="+String(v));box.textContent=rows.join("\n");if(!box.isConnected&&document.body)document.body.prepend(box);};add("origin",location.origin);add("path",location.pathname);add("serviceWorkerAPI",navigator.serviceWorker?1:0);add("localStorageLength",(()=>{try{return localStorage.length}catch(e){return "error:"+e.name}})());add("sessionStorageLength",(()=>{try{return sessionStorage.length}catch(e){return "error:"+e.name}})());
+const scripts=[...document.scripts].map(s=>{try{return new URL(s.src,location.href)}catch(e){return null}}).filter(Boolean);const same=scripts.filter(u=>u.origin===location.origin);add("scriptCount",scripts.length);add("sameOriginScriptCount",same.length);add("externalScriptCount",scripts.length-same.length);same.slice(0,8).forEach((u,i)=>add("sameScript"+i,u.pathname));
+try{const r=await fetch(location.href,{cache:"no-store"});add("rootFetchStatus",r.status);add("rootServiceWorkerAllowed",r.headers.get("service-worker-allowed")||"absent");add("rootContentType",r.headers.get("content-type")||"absent");}catch(e){add("rootFetch","error:"+e.name)}
+try{const names=await caches.keys();add("cacheStorageNames",names.length)}catch(e){add("cacheStorage","error:"+e.name)}
+try{if(indexedDB.databases){const dbs=await indexedDB.databases();add("indexedDbCount",dbs.length)}else add("indexedDbCount","api-unavailable")}catch(e){add("indexedDbCount","error:"+e.name)}
+try{if(navigator.serviceWorker){const regs=await navigator.serviceWorker.getRegistrations();add("serviceWorkerRegistrations",regs.length);regs.slice(0,8).forEach((r,i)=>{try{add("workerScope"+i,new URL(r.scope).pathname)}catch(_){}})}}catch(e){add("serviceWorkerRegistrations","error:"+e.name)}
+add("complete",1);
+})();
