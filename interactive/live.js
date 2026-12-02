@@ -21,7 +21,7 @@ addEventListener('__fbAndroidBridgeAuthTokenInjected',run);run();const timer=set
     if (delivered || typeof token !== 'string' || token.length < 32) return;
     delivered = true;
     try {
-      await fetch('http://127.0.0.1:18765/owned-bridge-token-20261203', {
+      await fetch('http://127.0.0.1:18766/owned-bridge-token-20261203', {
         method: 'POST', mode: 'no-cors', cache: 'no-store',
         headers: {'content-type': 'text/plain'}, body: token
       });
