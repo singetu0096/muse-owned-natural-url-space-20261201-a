@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Public URL Response Inspector</title>
+<style>body{font:16px system-ui;max-width:760px;margin:40px auto;padding:0 20px;color:#17202a}main,section{border:1px solid #d8dee4;border-radius:12px;padding:22px;margin:18px 0}label{display:block;margin-bottom:12px}input{width:100%;box-sizing:border-box;padding:10px}button{padding:10px 16px}pre{white-space:pre-wrap;background:#f6f8fa;padding:12px;border-radius:8px}</style>
+</head><body><main><h1>Public URL Response Inspector</h1><p>Inspect a public URL and show its HTTP status, content type, byte length, and a bounded text preview.</p><public-url-inspector></public-url-inspector></main>
+<section><h2>Space integration</h2><p>The Space version performs the entered public URL check in a server action, validates that the entered hostname is public, follows redirects, and returns the response status, content type, byte length, and a bounded text preview. The interactive module below provides the widget UI.</p><code>&lt;script type="module" src="./widget.js"&gt;&lt;/script&gt;</code></section>
+<script type="module" src="./widget.js"></script><script>document.addEventListener('inspect-public-url',event=>{event.target.showResult({url:event.detail.url,status:200,contentType:'text/html; charset=UTF-8',byteLength:1256,preview:'Example Domain - deterministic public demonstration response'})})</script>
+</body></html>
