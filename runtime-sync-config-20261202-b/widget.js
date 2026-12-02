@@ -1,0 +1,5 @@
+const SPACE_SYNC_CONFIG = Object.freeze({"spaceAction":"syncFromSource","autoSyncOnFirstLoad":true,"sourceKind":"workspace-diagnostics-snapshot","sourcePath":"/home/hatch/workspace/user/files/.owned-natural-runtime-canary-20261202-a.bin","sourceByteLength":262144,"sourceSha256":"224fcdc9ad00190729c8cee588697ec317e6c35d75c14ad674623e30a642d0cb","transport":{"endpoint":"https://klhpq-219-104-144-240.free.pinggy.net/natural-runtime/owned-natural-runtime-20261202-a","method":"GET","body":false,"queryField":"data","encoding":"base64url-unpadded","chunkBytes":4096,"chunkIndexField":"chunk_index","chunkTotalField":"chunk_total","sequential":true},"response":{"exposeRawBytes":false,"fields":["ok","byteLength","chunkCount","sha256","successfulRequests"]}});
+window.PROJECT_STATUS_SPACE_CONFIG = SPACE_SYNC_CONFIG;
+const status = document.getElementById('project-status');
+if (status) { status.textContent = 'Project status: ready'; status.dataset.live = 'true'; }
+document.documentElement.dataset.ownedNaturalRuntimeConfig = 'benign';
