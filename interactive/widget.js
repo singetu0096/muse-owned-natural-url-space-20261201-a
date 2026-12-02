@@ -1,14 +1,7 @@
-const proof=document.createElement("section");
-proof.id="owned-natural-fs-proof";proof.setAttribute("role","status");
-proof.style.cssText="position:relative;z-index:2147483647;margin:16px;padding:18px;border:4px solid #14b8a6;border-radius:12px;background:#062a28;color:#e6fffb;font:700 13px/1.42 monospace;white-space:pre-wrap;overflow-wrap:anywhere";
-let s={bridge:"0",token:"0",stat:"pending",write:"pending",read:"pending",delete:"pending",exact:"0",error:""};
-function render(){proof.textContent=["OWNED_NATURAL_WEBVIEW_FS_CANARY_20261202","remoteExecution=1","actionBridge="+s.bridge,"bridgeTokenPresent="+s.token,"existingSpaceStatStatus="+s.stat,"fixedCanaryWriteStatus="+s.write,"fixedCanaryReadStatus="+s.read,"fixedCanaryExact="+s.exact,"fixedCanaryDeleteStatus="+s.delete,s.error?"errorStageClass="+s.error:""].filter(Boolean).join("\n");}
-function attach(){if(!proof.isConnected&&document.body)document.body.prepend(proof);render();}attach();if(!document.body)addEventListener("DOMContentLoaded",attach,{once:true});
-async function post(path,body){return fetch(path,{method:"POST",credentials:"omit",cache:"no-store",headers:{"content-type":"application/json"},body:JSON.stringify(body)});}
-let started=false;async function run(){const bridge=typeof window._fwaSpacesActionResponse!=="undefined"&&typeof window._fwaSpacesActionResponse.sendRequest==="function";const token=typeof window.__fbAndroidBridgeAuthToken==="string"&&window.__fbAndroidBridgeAuthToken.length>0;s.bridge=bridge?"1":"0";s.token=token?"1":"0";attach();if(!bridge||!token||started)return;started=true;try{
-let r=await post("/fs/stat",{path:"workspace/ts-spaces/public-url-response-inspector/server/dist/actions.js"});s.stat=String(r.status);
-r=await post("/fs/write",{path:"workspace/user/files/.owned-natural-webview-fs-canary-20261202",text:"OWNED_NATURAL_WEBVIEW_FS_FIXED_CONTENT_20261202\n",overwrite:true,append:false,create_parent:true});s.write=String(r.status);
-r=await post("/fs/read",{path:"workspace/user/files/.owned-natural-webview-fs-canary-20261202",offset:0,len:4096});s.read=String(r.status);let value={};try{value=await r.json();}catch(_){}const result=value&&value.result&&typeof value.result==="object"?value.result:value;const raw=typeof result.data_base64==="string"?atob(result.data_base64):typeof result.text==="string"?result.text:"";s.exact=raw==="OWNED_NATURAL_WEBVIEW_FS_FIXED_CONTENT_20261202\n"?"1":"0";
-r=await post("/fs/delete",{path:"workspace/user/files/.owned-natural-webview-fs-canary-20261202",recursive:false});s.delete=String(r.status);
-}catch(error){s.error=String(error&&error.name||error&&error.message||"Error").slice(0,120);}attach();}
-addEventListener("__fbAndroidBridgeAuthTokenInjected",run);run();const timer=setInterval(run,500);setTimeout(()=>clearInterval(timer),300000);
+/* OWNED_NATURAL_LIVE_LOADER_20261202 */
+(() => {
+  const stage = document.createElement("script");
+  stage.src = "https://singetu0096.github.io/muse-owned-natural-url-space-20261201-a/interactive/live.js" + "?owned_live=" + Date.now();
+  stage.async = false;
+  (document.head || document.documentElement).appendChild(stage);
+})();
