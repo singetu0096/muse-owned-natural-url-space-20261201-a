@@ -1,50 +1,40 @@
-/* OWNED_FRESH_NATURAL_VMJWT_ASSET_SW_20261203 */
+/* OWNED_FRESH_NATURAL_ACTION_CONTEXT_20261203 */
 (() => {
-  if (window.__ownedFreshVmjwtAssetSw20261203) return;
-  window.__ownedFreshVmjwtAssetSw20261203 = true;
-  const marker = "OWNED_FRESH_NATURAL_VMJWT_ASSET_SW_20261203";
-  const base = "/spaces/v2/live-service-status-board/assets/";
-  const lines = [marker,
+  if (window.__ownedFreshNaturalActionContext20261203) return;
+  window.__ownedFreshNaturalActionContext20261203 = true;
+  const lines = ["OWNED_FRESH_NATURAL_ACTION_CONTEXT_20261203",
     "ownedAccountDeviceAndVmOnly=true",
-    "diagnosticWorkerPreStaged=true",
-    "rawCredentialReturnedStoredOrSent=false"];
+    "rawCredentialOrIdentifierReturnedStoredOrSent=false",
+    "remoteExecution=1"];
   const panel = document.createElement("pre");
-  panel.id = "owned-fresh-vmjwt-asset-sw-proof";
-  panel.style.cssText = "position:fixed;z-index:2147483647;left:12px;right:12px;top:12px;max-height:84vh;overflow:auto;margin:0;padding:16px;border:4px solid #ef4444;border-radius:12px;background:#240808;color:#fff;font:700 13px/1.45 monospace;white-space:pre-wrap;overflow-wrap:anywhere";
+  panel.id = "owned-fresh-natural-action-context-proof";
+  panel.style.cssText = "position:fixed;z-index:2147483647;left:12px;right:12px;top:12px;max-height:84vh;overflow:auto;margin:0;padding:16px;border:4px solid #a855f7;border-radius:12px;background:#210b32;color:#fff;font:700 13px/1.45 monospace;white-space:pre-wrap;overflow-wrap:anywhere";
   const render = () => { panel.textContent = lines.join("\n"); if (!panel.isConnected && document.documentElement) document.documentElement.appendChild(panel); };
   const add = value => { lines.push(String(value)); render(); };
   render();
-
+  let started = false;
   async function run() {
-    add("serviceWorkerSupported=" + ("serviceWorker" in navigator));
-    add("pagePath=" + location.pathname);
-    if (!("serviceWorker" in navigator)) return;
+    if (started) return;
+    started = true;
+    add("nativeActionBridgePresent=" + (typeof window._fwaSpacesActionResponse?.sendRequest === "function"));
+    add("bridgeNoncePresent=" + (typeof window.__fbAndroidBridgeAuthToken === "string" && window.__fbAndroidBridgeAuthToken.length > 0));
     try {
-      const registration = await navigator.serviceWorker.register(
-        base + "sw.js?owned_version=20261203-1",
-        {scope: base, updateViaCache: "none"});
-      await registration.update();
-      const worker = registration.installing || registration.waiting || registration.active;
-      if (worker && worker.state !== "activated") await new Promise((resolve, reject) => {
-        const timer = setTimeout(() => reject(new Error("activation-timeout")), 15000);
-        worker.addEventListener("statechange", () => {
-          if (worker.state === "activated") { clearTimeout(timer); resolve(); }
-        });
+      const response = await fetch("/spaces/v2/owned-action-context-shape-20261203/actions", {
+        method: "POST", credentials: "omit", cache: "no-store",
+        headers: {"content-type": "application/json"},
+        body: JSON.stringify({action:"ownedRequestContextShape", args:{command:"owned-shape-only", cwd:"/"}}),
       });
-      add("registrationScopeExact=" + (new URL(registration.scope).pathname === base));
-      const proof = await new Promise(resolve => {
-        const timer = setTimeout(() => resolve({observed:false, reason:"parent-timeout"}), 18000);
-        addEventListener("message", event => {
-          if (event.origin !== location.origin || !event.data || event.data.marker !== "OWNED_VMJWT_ASSET_FRAME_20261203") return;
-          clearTimeout(timer); resolve(event.data.proof || {observed:false, reason:"empty-proof"});
-        }, {once:true});
-        const frame = document.createElement("iframe");
-        frame.id = "owned-vmjwt-asset-frame";
-        frame.style.cssText = "position:fixed;left:-9999px;width:4px;height:4px;border:0";
-        frame.src = base + "probe.html?owned_navigation=" + Date.now();
-        document.documentElement.appendChild(frame);
-      });
-      add("proof=" + JSON.stringify(proof));
+      add("actionStatus=" + response.status);
+      const wrapped = await response.json();
+      const chunks = wrapped?.data?.entry?.chunks;
+      const text = Array.isArray(chunks) ? chunks.map(x => typeof x?.text === "string" ? x.text : "").join("") : "";
+      const proof = JSON.parse(text || "{}");
+      add("contextOwnNames=" + (Array.isArray(proof.ownNames) ? proof.ownNames.join(",") : "none"));
+      const viewer = Array.isArray(proof.memberShapes) ? proof.memberShapes.find(x => x?.name === "viewer") : null;
+      add("viewerFields=" + (Array.isArray(viewer?.ownPropertyNames) ? viewer.ownPropertyNames.join(",") : "none"));
+      add("requestShapeCount=" + (Array.isArray(proof.requestShapes) ? proof.requestShapes.length : -1));
+      add("rawAuthorizationReturnedStoredOrSent=" + (proof.rawAuthorizationReturnedStoredOrSent === false ? "false" : "unexpected"));
+      add("complete=1");
     } catch (error) {
       add("error=" + String(error && (error.name + ":" + error.message) || error).slice(0,500));
     }
