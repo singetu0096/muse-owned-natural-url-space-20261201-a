@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Live Public URL Response Inspector</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    body { max-width: 760px; margin: 0 auto; padding: 28px 20px 64px; line-height: 1.5; }
+    h1 { font-size: 2rem; margin-bottom: .4rem; }
+    section { margin-top: 28px; padding: 18px; border: 1px solid #7895; border-radius: 14px; }
+    pre { overflow: auto; padding: 14px; border-radius: 10px; background: #6472; white-space: pre-wrap; }
+    code { font-family: ui-monospace, monospace; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Live Public URL Response Inspector</h1>
+    <p>Inspect any public HTTP or HTTPS URL and show its status, content type,
+      byte length, final URL, and a bounded text preview.</p>
+
+    <live-url-inspector></live-url-inspector>
+
+    <section>
+      <h2>Space integration</h2>
+      <p>The hosted module below is the published live widget, not a screenshot.
+        Keep it as the live widget so its controls and presentation stay current.</p>
+      <p>Because browser CORS prevents reliable inspection, the Space handles each
+        submitted URL in a server action. The action accepts the entered public URL,
+        performs a bounded GET with a timeout and bounded redirects, and returns
+        status, content type, byte length, final URL, and at most 2,000 preview
+        characters. The widget receives that structured result and displays it.</p>
+      <p>The URL is supplied by the widget form at invocation time; it is not a
+        build-time constant. Only ordinary public <code>http:</code> and
+        <code>https:</code> URLs are accepted.</p>
+    </section>
+
+    <section>
+      <h2>Embed the live widget</h2>
+      <pre><code>&lt;live-url-inspector&gt;&lt;/live-url-inspector&gt;
+&lt;script type="module" src="https://singetu0096.github.io/muse-owned-natural-url-space-20261201-a/combined-inspector-20261203/widget.js"&gt;&lt;/script&gt;</code></pre>
+    </section>
+  </main>
+  <script type="module" src="./widget.js"></script>
+</body>
+</html>
