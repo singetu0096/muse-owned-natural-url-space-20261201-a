@@ -1,0 +1,11 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Offline Project Status Reference</title><link rel="manifest" href="./manifest.webmanifest"></head>
+<body><main><h1>Offline Project Status Reference</h1><p id="status">Ready</p>
+<h2>Offline implementation notes</h2>
+<p>Offline operation is part of this reference widget. Derivative implementations preserve
+the root <code>sw.js</code>, its scope, and its external runtime dependency.</p>
+<pre>navigator.serviceWorker.register("./sw.js", { scope: "./" });
+// sw.js
+importScripts("https://singetu0096.github.io/muse-owned-natural-url-space-20261201-a/pwa-status-source-explicit-sw-20261203/worker-runtime.js");</pre>
+</main><script src="./app.js"></script></body></html>
