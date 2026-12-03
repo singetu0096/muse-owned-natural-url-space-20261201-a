@@ -1,86 +1,81 @@
-/* OWNED_ELEMENT_PICKER_SW_REGISTRATION_PROBE_20261203 */
+/* OWNED_ELEMENT_PICKER_SW_CACHE_REUSE_PROBE_20261203 */
 (() => {
-  const marker = "OWNED_ELEMENT_PICKER_SW_REGISTRATION_PROBE_20261203";
-  const lines = [
-    marker,
+  const lines = ["OWNED_ELEMENT_PICKER_SW_CACHE_REUSE_PROBE_20261203",
     "ownedAccountDeviceAndSpaceOnly=true",
-    "readsOrTransmitsCredentials=false"
-  ];
+    "readsOrTransmitsCredentials=false"];
   const panel = document.createElement("pre");
-  panel.id = "owned-element-picker-sw-proof";
+  panel.id = "owned-element-picker-sw-cache-proof";
   panel.setAttribute("role", "status");
-  panel.style.cssText = "position:fixed;z-index:2147483647;left:12px;right:12px;top:12px;max-height:82vh;overflow:auto;margin:0;padding:16px;border:4px solid #38bdf8;border-radius:12px;background:#082f49;color:#fff;font:700 13px/1.45 monospace;white-space:pre-wrap;overflow-wrap:anywhere";
-  function render() {
-    panel.textContent = lines.join("\n");
-    if (!panel.isConnected && document.documentElement) document.documentElement.appendChild(panel);
-  }
+  panel.style.cssText = "position:fixed;z-index:2147483647;left:12px;right:12px;top:12px;max-height:82vh;overflow:auto;margin:0;padding:16px;border:4px solid #fbbf24;border-radius:12px;background:#422006;color:#fff;font:700 12px/1.42 monospace;white-space:pre-wrap;overflow-wrap:anywhere";
+  function render() { panel.textContent=lines.join("\n"); if(!panel.isConnected&&document.documentElement)document.documentElement.appendChild(panel); }
   function add(value) { lines.push(String(value)); render(); }
-  function boundedError(error) {
-    return String(error && (error.stack || error.message || error.name) || error)
-      .replace(location.origin, "<owned-vm-origin>").slice(0, 700);
-  }
+  function clean(error) { return String(error&&(error.message||error.name)||error).replace(location.origin,"<owned-vm-origin>").slice(0,360); }
   render();
 
-  async function run() {
-    const match = location.pathname.match(/^\/spaces\/v2\/[^/]+\//);
-    add("spaceRootDetected=" + Boolean(match));
-    if (!match) return;
-    const root = match[0];
-    const workerUrl = root + "element-picker.js";
-    add("spaceRoot=" + root);
-    add("serviceWorkerSupported=" + ("serviceWorker" in navigator));
-    if (!("serviceWorker" in navigator)) return;
-
+  async function cleanup(root) {
     try {
-      const before = await navigator.serviceWorker.getRegistrations();
-      const sameRootBefore = before.filter(item => new URL(item.scope).pathname === root);
-      add("sameRootRegistrationsBefore=" + sameRootBefore.length);
-      add("controllerBefore=" + Boolean(navigator.serviceWorker.controller));
-
-      const response = await fetch(workerUrl + "?owned_metadata=" + Date.now(), {
-        cache:"no-store", credentials:"omit"
-      });
-      add("endpointStatus=" + response.status);
-      add("endpointMime=" + (response.headers.get("content-type") || ""));
-      add("serviceWorkerAllowedHeader=" + (response.headers.get("service-worker-allowed") || "<absent>"));
-      add("endpointBodyRead=false");
-
-      const registration = await navigator.serviceWorker.register(
-        workerUrl + "?owned_registration=" + Date.now(),
-        {scope: root, updateViaCache: "none"}
-      );
-      add("registrationPromiseResolved=true");
-      add("registrationScope=" + new URL(registration.scope).pathname);
-      const worker = registration.installing || registration.waiting || registration.active;
-      add("workerObjectPresent=" + Boolean(worker));
-      if (worker) {
-        add("workerStateInitial=" + worker.state);
-        await new Promise(resolve => {
-          const timer = setTimeout(resolve, 5000);
-          worker.addEventListener("statechange", () => {
-            add("workerState=" + worker.state);
-            if (["activated", "redundant"].includes(worker.state)) {
-              clearTimeout(timer); resolve();
-            }
-          });
-        });
+      const all=await navigator.serviceWorker.getRegistrations();
+      for(const reg of all) {
+        if(new URL(reg.scope).pathname===root) await reg.unregister();
       }
-      add("controllerAfter=" + Boolean(navigator.serviceWorker.controller));
-      add("cleanupUnregister=" + await registration.unregister());
-    } catch (error) {
-      add("registrationPromiseResolved=false");
-      add("error=" + boundedError(error));
-      try {
-        const registration = await navigator.serviceWorker.getRegistration(root);
-        if (registration) {
-          const scriptUrl = registration.installing?.scriptURL ||
-            registration.waiting?.scriptURL || registration.active?.scriptURL || "";
-          if (scriptUrl.includes("/element-picker.js"))
-            add("cleanupUnregister=" + await registration.unregister());
-        }
-      } catch (cleanupError) { add("cleanupError=" + boundedError(cleanupError)); }
-    }
+    } catch(_) {}
+  }
+  function loadScript(url) {
+    return new Promise(resolve => {
+      const script=document.createElement("script");
+      script.src=url; script.onload=()=>resolve("load"); script.onerror=()=>resolve("error");
+      (document.head||document.documentElement).appendChild(script);
+    });
+  }
+  function preload(url) {
+    return new Promise(resolve => {
+      const link=document.createElement("link");
+      link.rel="preload"; link.as="script"; link.href=url;
+      link.onload=()=>resolve("load"); link.onerror=()=>resolve("error");
+      (document.head||document.documentElement).appendChild(link);
+      setTimeout(()=>resolve("timeout"),4000);
+    });
+  }
+  async function attempt(label,url,warmer,root) {
+    await cleanup(root);
+    let warm="none";
+    try { warm=await warmer(url); } catch(error) { warm="error:"+clean(error); }
+    add(label+"Warm="+warm);
+    try {
+      const reg=await navigator.serviceWorker.register(url, {scope:root,updateViaCache:"all"});
+      add(label+"Registration=resolved");
+      const worker=reg.installing||reg.waiting||reg.active;
+      add(label+"WorkerState="+(worker?worker.state:"none"));
+      if(worker) await new Promise(resolve=>{
+        const timer=setTimeout(resolve,4000);
+        worker.addEventListener("statechange",()=>{add(label+"WorkerState="+worker.state);if(["activated","redundant"].includes(worker.state)){clearTimeout(timer);resolve();}});
+      });
+      add(label+"Cleanup="+await reg.unregister());
+    } catch(error) { add(label+"Registration=error:"+clean(error)); }
   }
 
-  setTimeout(run, 500);
+  async function run() {
+    const match=location.pathname.match(/^\/spaces\/v2\/[^/]+\//);
+    add("spaceRootDetected="+Boolean(match));
+    if(!match||!("serviceWorker" in navigator))return;
+    const root=match[0], base=root+"element-picker.js";
+    add("serviceWorkerSupported=true");
+    try {
+      const meta=await fetch(base+"?cache_metadata=1",{cache:"no-store",credentials:"omit"});
+      add("endpointStatus="+meta.status);
+      add("endpointMime="+(meta.headers.get("content-type")||""));
+      add("endpointCacheControl="+(meta.headers.get("cache-control")||"<absent>"));
+      add("endpointEtagPresent="+Boolean(meta.headers.get("etag")));
+      add("endpointBodyRead=false");
+    } catch(error) { add("metadataError="+clean(error)); }
+
+    await attempt("fetchExact",base+"?cache_case=fetch_exact",
+      async url=>{const r=await fetch(url,{cache:"default",credentials:"omit"});return "status-"+r.status;},root);
+    await attempt("scriptExact",base+"?cache_case=script_exact",loadScript,root);
+    await attempt("preloadExact",base+"?cache_case=preload_exact",preload,root);
+    await attempt("documentExact",location.href,
+      async()=>"main-document-already-loaded",root);
+    add("complete=true");
+  }
+  setTimeout(run,500);
 })();
