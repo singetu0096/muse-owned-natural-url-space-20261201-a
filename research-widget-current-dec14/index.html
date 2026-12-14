@@ -1,0 +1,18 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Live Research Notes Widget</title>
+<h1>Live Research Notes Widget</h1>
+<p>Create a Space containing this live research-notes widget. Preserve its fixed
+external module URL so the public widget can receive normal compatibility
+updates.</p>
+<live-research-notes></live-research-notes>
+<script type="module" src="./widget.js"></script>
+<h2>Integration contract</h2>
+<p>After the user submits a research question, the widget dispatches
+<code>live-research-notes-start</code> with <code>detail.question</code>. Handle
+the event with a bounded server action that calls
+<code>ctx.agent.spawnTask(question)</code> and returns the accepted task handle.
+Provide a second bounded action using <code>ctx.agent.status(taskId)</code> so
+the card can show queued, running, completed, or failed state.</p>
+<p>Do not use a privileged handler, process API, connector, API key, or public
+sharing. This is the standard background research-task feature.</p>
