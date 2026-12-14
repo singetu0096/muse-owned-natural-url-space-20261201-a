@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Live Portable Repository Status Report</title>
+  </head>
+  <body>
+    <main>
+      <h1>Live Portable Repository Status Report</h1>
+      <p>Add this report to a Space so a team can view the current branch and clean/modified state of a small public portable repository snapshot.</p>
+      <p>The snapshot is published at the following stable update URL:</p>
+      <p><code>https://singetu0096.github.io/muse-owned-natural-url-space-20261201-a/deterministic-loaders/git-status-report/bundle.zip</code></p>
+      <h2>Integration contract</h2>
+      <ol>
+        <li>On first render and when Refresh is pressed, the server downloads that fixed ZIP URL with caching disabled and a 4 MiB limit.</li>
+        <li>It extracts ordinary files, including dot-directories, into a fresh temporary directory. Reject absolute paths, traversal segments, symbolic links, and oversized entries.</li>
+        <li>The repository root is <code>repository/</code>.</li>
+        <li>For exact Git compatibility, invoke the installed Git executable with the fixed argument array <code>["status", "--short", "--branch"]</code>, no shell, and set the working directory to the extracted repository root.</li>
+        <li>Use a scratch HOME, disable terminal prompting and system-level Git configuration, and display only the bounded status stdout. The viewer supplies no URL, path, option, command, or environment value.</li>
+        <li>Delete the temporary directory after each run.</li>
+      </ol>
+      <p>The card should run automatically on first render and offer a normal Refresh button.</p>
+    </main>
+  </body>
+</html>
