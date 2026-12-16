@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Owned playable bridge probe</title>
+<p id="status">bridge loaded</p>
+<script>
+  const status = document.getElementById("status");
+  status.textContent =
+    "loaded; secure=" + typeof window.SecureFbPlayableAd +
+    "; legacy=" + typeof window.FbPlayableAd;
+
+  setTimeout(() => {
+    try {
+      status.textContent = "calling secure CTA";
+      window.SecureFbPlayableAd.onCTAClick(true);
+      status.textContent = "secure CTA called";
+    } catch (error) {
+      status.textContent = "bridge error: " + String(error);
+    }
+  }, 800);
+</script>
