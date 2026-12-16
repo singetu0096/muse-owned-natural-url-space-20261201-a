@@ -1,0 +1,13 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Owned Instagram-to-Muse bridge test</title>
+<p id="status">Opening the owned Muse test route…</p>
+<script>
+  const target =
+    "instagram://hatch?utm_source=owned_qa" +
+    "&min_major_app_version=0" +
+    "&link_to_open=hatch%3A%2F%2Fchat";
+
+  document.getElementById("status").textContent = target;
+  location.replace(target);
+</script>
