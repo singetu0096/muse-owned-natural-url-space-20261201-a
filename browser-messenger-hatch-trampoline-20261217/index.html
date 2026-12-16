@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Owned Browser Messenger-to-Hatch trampoline</title>
+</head>
+<body>
+  <p id="status">OWNED_BROWSER_MESSENGER_HATCH_WAITING</p>
+  <script>
+    const canary = 'Reply exactly OWNED_BROWSER_MESSENGER_HATCH_20261217A';
+    const inner =
+      'hatch://chat?prompt=' + encodeURIComponent(canary);
+    const destination =
+      'fb-messenger://hatch?link_to_open=' + encodeURIComponent(inner) +
+      '&in_app_flow=true&utm_campaign=owned_browser_messenger_hatch_qa';
+
+    document.getElementById('status').textContent =
+      'OWNED_BROWSER_MESSENGER_HATCH_NAVIGATING';
+    window.setTimeout(() => window.location.replace(destination), 600);
+  </script>
+</body>
+</html>
