@@ -1,0 +1,1 @@
+{"enabled":false,"object":["owned","disabled","adapter"],"nonce":["owned","disabled","nonce"],"pending":["owned","disabled","pending"],"method":["disabled"],"target":["https://example.invalid/disabled"],"share":"","action":"","expected":""}
